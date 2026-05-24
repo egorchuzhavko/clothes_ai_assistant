@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""
-Заполнить каталог из app/db/catalog_seed.py.
-
-Без флагов: добавляет товары только если таблица products пуста.
-С --force: удаляет все товары и заливает каталог заново.
-
-Нужны POSTGRES_URL и (опционально) OPENROUTER_API_KEY для эмбеддингов.
-Запуск из корня репозитория::
-
-    python scripts/seed_catalog.py
-    python scripts/seed_catalog.py --force
-"""
 
 from __future__ import annotations
 
@@ -43,9 +31,7 @@ async def _run(force: bool) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(
-        description="Заполнить каталог (см. docstring модуля).",
-    )
+    p = argparse.ArgumentParser(description="Заполнить каталог из catalog_seed.")
     p.add_argument(
         "--force",
         action="store_true",

@@ -30,7 +30,7 @@ python scripts/seed_catalog.py --force
 
 Запуск приложения
 
-Локально: Redis и Postgres подняты, .env готов.
+Локально: Redis и Postgres подняты, .env готов. Агент: LangChain (ChatOpenAI → OpenRouter) + langgraph.prebuilt.create_react_agent; веб-поиск через langchain_community (Tavily).
 
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000

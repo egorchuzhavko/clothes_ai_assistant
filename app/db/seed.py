@@ -30,7 +30,6 @@ async def seed_catalog_if_empty() -> None:
 
 
 async def seed_catalog_replace_all() -> None:
-    """Удаляет все товары и варианты (CASCADE) и заново заливает SEED_PRODUCTS."""
     async with AsyncSessionLocal() as session:
         await session.execute(delete(Product))
         await _insert_catalog(session)

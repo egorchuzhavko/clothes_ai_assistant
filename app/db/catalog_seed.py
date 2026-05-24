@@ -1,5 +1,3 @@
-"""Каталог для сидирования: 36 реальных моделей обуви + расширяемый список простой одежды."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -55,7 +53,6 @@ def _row(
     }
 
 
-# Реальные модели обуви (бренды и названия линий существуют на рынке).
 FOOTWEAR: list[dict[str, Any]] = [
     _row(
         "Nike Air Force 1 '07",
@@ -563,9 +560,7 @@ FOOTWEAR: list[dict[str, Any]] = [
     ),
 ]
 
-# Простая одежда (вымышленные названия линий магазина).
 _APPAREL_SPECS: list[tuple[str, str, str, str, str, str, str, str, float, str, str]] = [
-    # name, category, brand, color, style, season, gender, occasion, price, description, size_kind
     ("Джинсы прямой крой Indigo", "джинсы", "Northloom", "индиго", "classic", "all", "male", "casual", 5590.0, "Средняя посадка, плотный деним 12 унций.", "jeans"),
     ("Джинсы slim тёмно-синие", "джинсы", "Northloom", "тёмно-синий", "slim", "all", "male", "casual", 5890.0, "Узкая нога, стрейч 2%.", "jeans"),
     ("Джинсы Mom светлый wash", "джинсы", "Northloom", "голубой", "relaxed", "summer", "female", "casual", 6290.0, "Высокая талия, укороченная штанина.", "jeans"),

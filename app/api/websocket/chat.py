@@ -51,20 +51,9 @@ class ChatWebSocket:
                 await ChatSession.add_message(self.session_id, "user", content)
 
                 agent = _get_agent()
-
-                async def emit_preface(text: str) -> None:
-                    await self.websocket.send_json(
-                        {"role": "assistant", "content": text, "partial": True}
-                    )
-
-                preface, reply = await agent.process_message(
-                    self.session_id, content, history, emit=emit_preface
+                reply = await agent.process_message(
+                    self.session_id, content, history
                 )
-
-                if preface:
-                    await ChatSession.add_message(
-                        self.session_id, "assistant", preface
-                    )
                 await ChatSession.add_message(self.session_id, "assistant", reply)
                 await self.websocket.send_json(
                     {"role": "assistant", "content": reply}
